@@ -1,0 +1,35 @@
+.cataloguing #intro-screen,.cataloguing #lang-bar,.cataloguing #hud,.cataloguing #pause-screen { visibility:hidden; }
+#specimen-dialog { position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:0; border:0; overflow:hidden; background:transparent; color:#f3f0d8; font-family:'Trebuchet MS','Microsoft YaHei',sans-serif; }
+#specimen-dialog::backdrop { background:transparent; }
+#archive-drag { position:absolute; inset:0; cursor:grab; touch-action:none; }
+#archive-drag:active { cursor:grabbing; }
+.archive-head { position:absolute; top:22px; left:4.5%; right:4.5%; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #a8c4ac75; padding-bottom:11px; pointer-events:none; }
+.archive-head h2 { font:600 16px var(--type-tech); margin:0; color:#d5e7d5; }
+#archive-close { display:grid; place-items:center; width:38px; height:36px; border:1px solid #94a49a; background:#182720bc; color:#f1ead4; cursor:pointer; pointer-events:auto; }
+.archive-info { position:absolute; left:4.5%; top:31%; width:min(27%,285px); pointer-events:none; text-shadow:0 1px 5px #17231b; }
+#archive-code,.archive-info small { font:600 12px var(--type-tech); color:#b8d7c8; }
+#archive-code { display:block; font-size:17px; color:#f1c47b; border-left:3px solid #f1c47b; padding-left:8px; margin:10px 0; }
+.archive-info h1 { margin:0; font: bold 40px/1.1 'Trebuchet MS','Microsoft YaHei',sans-serif; overflow-wrap:break-word; }
+.archive-info p { margin:10px 0 0; line-height:1.55; color:#d6e0d1; font-size:14px; }
+.archive-dock { position:absolute; bottom:max(14px,env(safe-area-inset-bottom)); left:4.5%; right:4.5%; max-width:1100px; margin:auto; }
+.archive-tools { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:8px; }
+.archive-modes { display:flex; }
+.archive-modes button,#pause-archive { border:1px solid #7c9180; border-radius:0; background:#16251ee0; color:#dce7d7; padding:6px 12px; cursor:pointer; font:12px var(--type-tech); }
+.archive-modes button+button { border-left:0; }
+.archive-modes [aria-pressed=true] { color:#17251f; background:#c5d6bd; }
+.archive-zoom { display:flex; align-items:center; gap:6px; color:#cedbc9; font:13px var(--type-tech); }
+.archive-zoom input { width:95px; margin:0; accent-color:#d6c18a; }
+#archive-strip { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:5px; }
+#archive-strip button { position:relative; min-width:0; text-align:left; display:grid; grid-template-columns:auto 1fr; gap:3px 6px; align-items:center; color:#dfe9da; background:#18241fef; border:1px solid #637765; border-radius:2px; padding:4px 6px 6px; cursor:pointer; }
+#archive-strip button[aria-pressed=true] { border-color:#efc37f; box-shadow:inset 0 -2px #efc37f; }
+#archive-strip canvas { width:100%; height:clamp(35px,8vh,75px); grid-column:1/-1; object-fit:contain; }
+#archive-strip b,#archive-strip span { font:10px var(--type-tech); } #archive-strip b { color:#e7c786; } #archive-strip span { overflow-wrap:anywhere; }
+#pause-archive { margin-top:10px; }
+@media(max-width:700px) { .archive-info h1 { font-size:27px; } .archive-info p { font-size:12px; } #archive-strip { gap:3px; } #archive-strip button { grid-template-columns:1fr; } }
+@media(max-width:639px) and (min-height:510px) {
+  .archive-head { top:15px; } .archive-info { top:auto; bottom:150px; width:91%; } .archive-info small { display:none; }
+  #archive-code { margin:0 0 4px; font-size:12px; } .archive-info h1 { font-size:25px; } .archive-info p { margin:4px 0 0; }
+  .archive-dock { bottom:12px; } #archive-strip { display:flex; overflow-x:auto; scroll-snap-type:x proximity; padding-bottom:2px; }
+  #archive-strip button { flex:0 0 88px; grid-template-columns:1fr; scroll-snap-align:center; } #archive-strip canvas { height:38px; }
+}
+@media(max-height:509px) { .archive-head { top:6px; padding-bottom:4px; } .archive-info { top:21%; } .archive-info h1 { font-size:22px; } .archive-info p { font-size:11px; } .archive-dock {bottom:5px;} .archive-tools {margin-bottom:3px;} #archive-strip canvas {height:29px;} #archive-code {margin:4px 0;} }
